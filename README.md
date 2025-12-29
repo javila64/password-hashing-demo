@@ -15,6 +15,13 @@ When a username and password are saved without any protection, anyone who gains 
 
 ![Plaintext passwords stored in a file](screenshots/phase1-plaintext-password.png)
 
+## Phase 2: Hashed Password Storage 
+
+In this phase, passwords are no longer stored directly. Instead the password is converted into a fixed-length hash, and only the hash is saved.
+
+During login, the entered password is hashed again and compared to the stored hash. If they match, authentication succeeds without ever storing the real password.
+
+![Successful login using hashed password verification](/screenshots/phase2-hash-login-success.png)
 ## Project Structure
 - `plaintext_demo.py` - Demonstrates insecure plaintext password storage (for learning purposes).
 - `hash_demo.py` - Demonstrates storing and verifying hashed passwords.
