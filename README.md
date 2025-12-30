@@ -21,7 +21,15 @@ In this phase, passwords are no longer stored directly. Instead the password is 
 
 During login, the entered password is hashed again and compared to the stored hash. If they match, authentication succeeds without ever storing the real password.
 
-![Successful login using hashed password verification](/screenshots/phase2-hash-login-success.png)
+![Successful login using hashed password verification](screenshots/phase2-hash-login-success.png)
+
+## Phase 3:
+
+In this phase, a random salt is generated for each user and stored alongside the hash. This way, even if multiple users use the same password, their salts differ, so their hashes are different. During login verification, the stored salt is combined with the entered password and hashed again for verification.
+
+![Successful login using salted hash verification](screenshots/phase3-salted-password.png)
+
+
 ## Project Structure
 - `plaintext_demo.py` - Demonstrates insecure plaintext password storage (for learning purposes).
 - `hash_demo.py` - Demonstrates storing and verifying hashed passwords.
